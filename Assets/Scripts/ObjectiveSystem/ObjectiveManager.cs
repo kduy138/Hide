@@ -8,8 +8,9 @@ public class ObjectiveManager : MonoBehaviour
     public enum State
     {
         None,
-        LookOutTheWindows,
+        OpenTheWindow,
         TellYourFriends,
+        HideInTheCloset,
         FindThePhone,
     }
 
@@ -43,7 +44,7 @@ public class ObjectiveManager : MonoBehaviour
         {
             case State.None:
                 break;
-            case State.LookOutTheWindows:
+            case State.OpenTheWindow:
                 break;
             case State.FindThePhone:
                 break;
@@ -55,11 +56,15 @@ public class ObjectiveManager : MonoBehaviour
         int currentDialogueSceneIdx = GameManager.instance.GetCurrentDialogueSceneIdx();
         switch(currentDialogueSceneIdx) {
             case (int)DialogueScene.SceneIndex.Scene_1:
-                SetCurrentObjective(State.LookOutTheWindows);
+                SetCurrentObjective(State.OpenTheWindow);
                 GetCurrentObjective().SetIsActive(true);
                 break;
             case (int)DialogueScene.SceneIndex.Scene_2:
                 SetCurrentObjective(State.TellYourFriends);
+                GetCurrentObjective().SetIsActive(true);
+                break;
+            case (int)DialogueScene.SceneIndex.Scene_3:
+                SetCurrentObjective(State.HideInTheCloset);
                 GetCurrentObjective().SetIsActive(true);
                 break;
         }

@@ -13,6 +13,12 @@ public class CharactersManager : MonoBehaviour
     private Transform hiroSpawnPoint;
     [SerializeField]
     private Transform raviSpawnPoint;
+    [SerializeField]
+    private Transform evelynClosetSpawnPoint;
+    [SerializeField]
+    private Transform hiroClosetSpawnPoint;
+    [SerializeField]
+    private Transform raviClosetSpawnPoint;
 
     [Header("Characters")]
     [SerializeField]
@@ -29,6 +35,12 @@ public class CharactersManager : MonoBehaviour
     private GameObject hiro;
     [SerializeField]
     private GameObject ravi;
+    [SerializeField]
+    private GameObject evelynInCloset;
+    [SerializeField]
+    private GameObject hiroInCloset;
+    [SerializeField]
+    private GameObject raviInCloset;
 
     private void Awake()
     {
@@ -60,7 +72,7 @@ public class CharactersManager : MonoBehaviour
                 EnableCharacters(evelyn, hiro, ravi);
                 break;
             case (int)DialogueScene.SceneIndex.Scene_3:
-
+                EnableCharacters(evelynInCloset, hiroInCloset, raviInCloset);
                 break;
         }
     }
@@ -86,14 +98,6 @@ public class CharactersManager : MonoBehaviour
        foreach (GameObject c in destroyCharacters)
         {
             if (c != null) Destroy(c);
-        }
-    }
-
-    private void SpawnCharacters(params CharacterSpawnData[] spawnCharacters)
-    {
-        foreach (CharacterSpawnData data in spawnCharacters)
-        {
-            if (data.prefab != null) Spawn(data.prefab, data.spawnPoint);
         }
     }
 

@@ -56,7 +56,7 @@ namespace SojaExiles
 			open = true;
             yield return new WaitForSeconds(.5f);
 
-            if (ObjectiveManager.instance.GetCurrentState() == ObjectiveManager.State.LookOutTheWindows)
+            if (ObjectiveManager.instance.GetCurrentState() == ObjectiveManager.State.OpenTheWindow)
             {
 				GameManager.instance.SetGameState(GameManager.State.Dialogue);
 

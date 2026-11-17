@@ -6,6 +6,10 @@ public class NPCNavMesh : MonoBehaviour
     private NavMeshAgent navMeshAgent;
     [SerializeField]
     private Transform destination;
+    [SerializeField]
+    private float moveSpeed;
+    [SerializeField]
+    private float arriveDistance = 1.5f;
 
     private bool canMove = false;
     private Animator animator;
@@ -13,6 +17,7 @@ public class NPCNavMesh : MonoBehaviour
     private void Awake()
     {
         navMeshAgent = GetComponent<NavMeshAgent>();
+        navMeshAgent.speed = moveSpeed;
         animator = GetComponent<Animator>();
     }
 
@@ -34,7 +39,7 @@ public class NPCNavMesh : MonoBehaviour
                 break;
             case (int)DialogueScene.SceneIndex.Scene_3:
                 canMove = true;
-                
+                navMeshAgent.SetDestination(destination.position);
                 break;
         }
     }
@@ -58,8 +63,18 @@ public class NPCNavMesh : MonoBehaviour
     {
         if (!canMove) return;
 
-        navMeshAgent.destination = destination.position;
-        bool isMoving = navMeshAgent.velocity.magnitude > 0.1f;
+        bool isMoving = navMeshAgent.velocity.sqrMagnitude > 0.3f;
         animator.SetBool("Move", isMoving);
+
+        Vector3 pos = transform.position;
+        Vector3 dest = destination.position;
+        pos.y = 0f;
+        dest.y = 0f;
+
+        if ((pos - dest).sqrMagnitude <= arriveDistance * arriveDistance)
+        {
+            canMove = false;
+            Destroy(gameObject);
+        }
     }
 }
