@@ -77,6 +77,7 @@ public class HidingUI : MonoBehaviour
 
     private void GameManager_OnMinigameStarted(object sender, System.EventArgs e)
     {
+        HidingMinigame.instance.StartMinigame();
         ShowMinigameUI();
         HidingMinigame.instance.StartTimer();
     }

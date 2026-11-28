@@ -102,6 +102,7 @@ public class Player : MonoBehaviour
     private void FixedUpdate()
     {
         if (GameManager.instance.GetCurrentState() != GameManager.State.GamePlaying) return;
+        if (HidingMinigame.instance.IsPlayingMinigame()) return;
 
         HandlePlayerMovement();
         HandleJumpGravity();

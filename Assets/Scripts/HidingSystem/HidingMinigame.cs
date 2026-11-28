@@ -33,6 +33,8 @@ public class HidingMinigame : MonoBehaviour
 
     [Header("States")]
     private bool isMarkerStopped;
+    [SerializeField]
+    private bool isPlayingMinigame;
 
     private void Awake()
     {
@@ -69,6 +71,11 @@ public class HidingMinigame : MonoBehaviour
         }
     }
 
+    public void StartMinigame()
+    {
+        isPlayingMinigame = true;
+    }
+
     private void GameInput_OnStopMarker(object sender, System.EventArgs e)
     {
         if (!Player.instance.IsInHidingSpot()) return;
@@ -80,6 +87,7 @@ public class HidingMinigame : MonoBehaviour
         {
             currentRound++;
             OnMinigameSuccess?.Invoke(this, EventArgs.Empty);
+            //isPlayingMinigame = false;
 
             if (currentRound >= maxRound && failedCount < 2)
             {
@@ -91,6 +99,7 @@ public class HidingMinigame : MonoBehaviour
             failedCount++;
             currentRound++;
             OnMinigameFail?.Invoke(this, EventArgs.Empty);
+            //isPlayingMinigame = false;
 
             if (failedCount >= 2 && currentRound <= maxRound)
             {
@@ -189,5 +198,10 @@ public class HidingMinigame : MonoBehaviour
     public float GetCurrentMinigameTime()
     {
         return currentMinigameTime;
+    }
+
+    public bool IsPlayingMinigame()
+    {
+        return isPlayingMinigame;
     }
 }
