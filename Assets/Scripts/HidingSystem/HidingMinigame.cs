@@ -8,6 +8,7 @@ public class HidingMinigame : MonoBehaviour
     public event EventHandler OnMinigameSuccess;
     public event EventHandler OnMinigameFail;
     public event EventHandler OnMinigameLose;
+    public event EventHandler OnMinigameWin;
 
     [Header("References")]
     [SerializeField]
@@ -33,7 +34,6 @@ public class HidingMinigame : MonoBehaviour
 
     [Header("States")]
     private bool isMarkerStopped;
-    [SerializeField]
     private bool isPlayingMinigame;
 
     private void Awake()
@@ -55,6 +55,7 @@ public class HidingMinigame : MonoBehaviour
 
     private void Update()
     {
+        if (ObjectiveManager.instance.GetCurrentState() != ObjectiveManager.State.HideInTheCloset) return;
         if (GameManager.instance.GetCurrentState() == GameManager.State.GameOver) return;
         if (!Player.instance.IsInHidingSpot()) return;
 
@@ -74,6 +75,13 @@ public class HidingMinigame : MonoBehaviour
     public void StartMinigame()
     {
         isPlayingMinigame = true;
+        currentRound = 0;
+        failedCount = 0;
+    }
+
+    public void EndMinigame()
+    {
+        isPlayingMinigame = false;
     }
 
     private void GameInput_OnStopMarker(object sender, System.EventArgs e)
@@ -83,29 +91,35 @@ public class HidingMinigame : MonoBehaviour
 
         StopMarker();
 
-        if (IsMarkerInSuccessZone())
-        {
-            currentRound++;
-            OnMinigameSuccess?.Invoke(this, EventArgs.Empty);
-            //isPlayingMinigame = false;
+        bool isSuccess = IsMarkerInSuccessZone();
 
-            if (currentRound >= maxRound && failedCount < 2)
-            {
-                Debug.Log("You Win!");
-            }
+        currentRound++;
+        if (!isSuccess) failedCount++;
+
+        EndMinigame();
+
+        if (failedCount >= 2)
+        {
+            GameManager.instance.SetGameState(GameManager.State.GameOver);
+            OnMinigameLose?.Invoke(this, EventArgs.Empty);
+            Debug.Log("You lose!");
+            return;
+        }
+
+        if (currentRound >= maxRound)
+        {
+            OnMinigameWin?.Invoke(this, EventArgs.Empty);
+            Debug.Log("You win!");
+            return;
+        }
+
+        if (isSuccess)
+        {
+            OnMinigameSuccess?.Invoke(this, EventArgs.Empty);
         }
         else
         {
-            failedCount++;
-            currentRound++;
             OnMinigameFail?.Invoke(this, EventArgs.Empty);
-            //isPlayingMinigame = false;
-
-            if (failedCount >= 2 && currentRound <= maxRound)
-            {
-                GameManager.instance.SetGameState(GameManager.State.GameOver);
-                OnMinigameLose?.Invoke(this, EventArgs.Empty);
-            }
         }
     }
 

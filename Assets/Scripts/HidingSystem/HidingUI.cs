@@ -29,6 +29,7 @@ public class HidingUI : MonoBehaviour
         HidingMinigame.instance.OnMinigameFail += HidingMinigame_OnMinigameSuccessOrFail;
         GameManager.instance.OnHidingMinigameStarted += GameManager_OnMinigameStarted;
         HidingMinigame.instance.OnMinigameLose += HidingMinigame_OnMinigameLose;
+        HidingMinigame.instance.OnMinigameWin += HidingMinigame_OnMinigameWin;
 
         tryAgainBtn.onClick.AddListener(() =>
         {
@@ -45,6 +46,8 @@ public class HidingUI : MonoBehaviour
 
     private void Update()
     {
+        if (ObjectiveManager.instance.GetCurrentState() != ObjectiveManager.State.HideInTheCloset) return;
+
         UpdateTimerBar();
 
         if (!isWaitingToShow) return;
@@ -67,6 +70,12 @@ public class HidingUI : MonoBehaviour
         {
             timeBar.fillAmount = 0f;
         }
+    }
+
+    private void HidingMinigame_OnMinigameWin(object sender, System.EventArgs e)
+    {
+        isWaitingToShow = false;
+        HideMinigameUI();
     }
 
     private void HidingMinigame_OnMinigameLose(object sender, System.EventArgs e)

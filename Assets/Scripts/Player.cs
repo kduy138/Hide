@@ -126,6 +126,7 @@ public class Player : MonoBehaviour
 
     private void GameInput_OnJump(object sender, EventArgs e)
     {
+        if (inHidingSpot) return;
         HandlePlayerJump();
     }
 
