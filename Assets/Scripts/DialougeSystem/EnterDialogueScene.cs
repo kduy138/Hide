@@ -4,7 +4,7 @@ public class EnterDialogueScene : MonoBehaviour
 {
     public void OnEnter()
     {
-        if (ObjectiveManager.instance.GetCurrentState() == ObjectiveManager.State.TellYourFriends)
+        if (ObjectiveManager.instance.GetCurrentState() == ObjectiveManager.State.TalkToEvelyn)
         {
             GameManager.instance.SetGameState(GameManager.State.Dialogue);
 

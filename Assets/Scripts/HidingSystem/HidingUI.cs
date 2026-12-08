@@ -46,8 +46,6 @@ public class HidingUI : MonoBehaviour
 
     private void Update()
     {
-        if (ObjectiveManager.instance.GetCurrentState() != ObjectiveManager.State.HideInTheCloset) return;
-
         UpdateTimerBar();
 
         if (!isWaitingToShow) return;

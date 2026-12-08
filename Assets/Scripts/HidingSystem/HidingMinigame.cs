@@ -55,7 +55,6 @@ public class HidingMinigame : MonoBehaviour
 
     private void Update()
     {
-        if (ObjectiveManager.instance.GetCurrentState() != ObjectiveManager.State.HideInTheCloset) return;
         if (GameManager.instance.GetCurrentState() == GameManager.State.GameOver) return;
         if (!Player.instance.IsInHidingSpot()) return;
 

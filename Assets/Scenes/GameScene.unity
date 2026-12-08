@@ -3742,7 +3742,7 @@ MonoBehaviour:
     isActive: 0
     isCompleted: 0
   - state: 2
-    objectiveDes: Tell your friends what you see outside.
+    objectiveDes: Tell Evelyn what you saw outside.
     isActive: 0
     isCompleted: 0
   - state: 3
@@ -9001,7 +9001,7 @@ GameObject:
   - component: {fileID: 1329313792}
   - component: {fileID: 1329313791}
   m_Layer: 5
-  m_Name: PressSpaceTxt
+  m_Name: PressLMBTxt
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9046,7 +9046,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Press Space to continue
+  m_text: Press LMB to continue
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -10920,15 +10920,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2420643595268086869, guid: 991b1463b9026c24b9ab140b443987b5, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -18.812
+      value: -17.864
       objectReference: {fileID: 0}
     - target: {fileID: 2420643595268086869, guid: 991b1463b9026c24b9ab140b443987b5, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.33
+      value: 1.914
       objectReference: {fileID: 0}
     - target: {fileID: 2420643595268086869, guid: 991b1463b9026c24b9ab140b443987b5, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: -1.213
       objectReference: {fileID: 0}
     - target: {fileID: 2420643595268086869, guid: 991b1463b9026c24b9ab140b443987b5, type: 3}
       propertyPath: m_LocalRotation.w
@@ -10965,6 +10965,10 @@ PrefabInstance:
     - target: {fileID: 5845394529356188715, guid: 991b1463b9026c24b9ab140b443987b5, type: 3}
       propertyPath: m_Size.y
       value: 3.23
+      objectReference: {fileID: 0}
+    - target: {fileID: 6405818622723362280, guid: 991b1463b9026c24b9ab140b443987b5, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

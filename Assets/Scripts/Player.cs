@@ -261,6 +261,7 @@ public class Player : MonoBehaviour
 
     public void SetPlayerInHidingSpot(bool value)
     {
+        if (ObjectiveManager.instance.GetCurrentState() != ObjectiveManager.State.HideInTheCloset) return;
         if (inHidingSpot == value) return;
 
         inHidingSpot = value;
