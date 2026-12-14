@@ -14,6 +14,8 @@ public class SwitchCamera : MonoBehaviour
     private CinemachineVirtualCamera windowsVirtualCam;
     [SerializeField]
     private CinemachineVirtualCamera talkToFriendVirtualCam;
+    [SerializeField]
+    private CinemachineVirtualCamera talkToHiroVirtualCam;
 
     private void Awake()
     {
@@ -47,6 +49,9 @@ public class SwitchCamera : MonoBehaviour
             case (int)DialogueScene.SceneIndex.Scene_3:
                 CinemachineCamSwitch(talkToFriendVirtualCam);
                 break;
+            case (int)DialogueScene.SceneIndex.Scene_4:
+                CinemachineCamSwitch(talkToHiroVirtualCam);
+                break;
         }
     }
 
@@ -64,13 +69,10 @@ public class SwitchCamera : MonoBehaviour
             case (int)DialogueScene.SceneIndex.Scene_3:
                 CinemachineCamSwitch(mainCam);
                 break;
+            case (int)DialogueScene.SceneIndex.Scene_4:
+                CinemachineCamSwitch(mainCam);
+                break;
         }
-    }
-
-    public void SwitchTo(GameObject targetCam, GameObject currentCam)
-    {
-        targetCam.SetActive(true);
-        currentCam.SetActive(false);
     }
 
     public void CinemachineCamSwitch(CinemachineVirtualCamera targetCam)

@@ -5,6 +5,8 @@ public class InteractableObjectManager : MonoBehaviour
 {
     [SerializeField]
     private GameObject talkToYourFriendInte;
+    [SerializeField]
+    private GameObject talkToHiroInTheCloset;
 
     private void Start()
     {
@@ -26,6 +28,9 @@ public class InteractableObjectManager : MonoBehaviour
             case (int)DialogueScene.SceneIndex.Scene_3:
                 talkToYourFriendInte.SetActive(false);
                 break;
+            case (int)DialogueScene.SceneIndex.Scene_4:
+                talkToHiroInTheCloset.SetActive(false);
+                break;
         }
     }
 
@@ -41,6 +46,7 @@ public class InteractableObjectManager : MonoBehaviour
                 talkToYourFriendInte.SetActive(true);
                 break;
             case (int)DialogueScene.SceneIndex.Scene_3:
+                talkToHiroInTheCloset.SetActive(true);
                 break;
         }
     }

@@ -7,6 +7,7 @@ public class DialogueScene : MonoBehaviour
         Scene_1,
         Scene_2,
         Scene_3,
+        Scene_4,
     }
 
     [SerializeField]

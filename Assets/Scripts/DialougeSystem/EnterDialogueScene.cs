@@ -14,6 +14,16 @@ public class EnterDialogueScene : MonoBehaviour
 
             DestroySelf();
         }
+        if (ObjectiveManager.instance.GetCurrentState() == ObjectiveManager.State.TalkToHiro)
+        {
+            GameManager.instance.SetGameState(GameManager.State.Dialogue);
+
+            Objective currentObjective = ObjectiveManager.instance.GetCurrentObjective();
+            currentObjective.SetCompleted(true);
+            currentObjective.SetIsActive(false);
+
+            //DestroySelf();
+        }
     }
 
     private void DestroySelf()

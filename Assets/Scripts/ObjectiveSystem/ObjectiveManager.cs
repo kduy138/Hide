@@ -10,6 +10,7 @@ public class ObjectiveManager : MonoBehaviour
         None,
         OpenTheWindow,
         TalkToEvelyn,
+        TalkToHiro,
         HideInTheCloset,
         FindThePhone,
     }
@@ -64,6 +65,10 @@ public class ObjectiveManager : MonoBehaviour
                 GetCurrentObjective().SetIsActive(true);
                 break;
             case (int)DialogueScene.SceneIndex.Scene_3:
+                SetCurrentObjective(State.TalkToHiro);
+                GetCurrentObjective().SetIsActive(true);
+                break;
+            case (int)DialogueScene.SceneIndex.Scene_4:
                 SetCurrentObjective(State.HideInTheCloset);
                 GetCurrentObjective().SetIsActive(true);
                 break;
